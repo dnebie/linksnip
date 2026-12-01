@@ -1,0 +1,18 @@
+# 🔗 LinkSnip — Serverless URL Shortener
+
+**LinkSnip** is a fast, lightweight, serverless URL shortener built on AWS using **Amazon S3**, **API Gateway**, **AWS Lambda**, and **Amazon DynamoDB**, provisioned with **Terraform**.
+
+* **Live Demo:** *Pending AWS account verification*
+
+![LinkSnip Preview](./screenshots/landing-page.png)
+
+---
+
+## 🏗️ Architecture
+
+![LinkSnip Architecture](./screenshots/architecture.png)
+
+1. **Frontend (Amazon S3):** Hosts the static HTML, CSS, and JavaScript web application.
+2. **API Layer (Amazon API Gateway):** Receives `POST /shorten` requests from the browser and forwards `GET /{code}` redirection requests.
+3. **Compute Layer (AWS Lambda):** Generates a unique short code for new URLs and looks up original URLs on redirect.
+4. **Database Layer (Amazon DynamoDB):** Stores mappings between short codes and original URLs.

@@ -1,0 +1,9 @@
+# Fichiers Terraform locaux lourds et sensibles
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+
+# Fichiers systèmes macOS
+.DS_Store

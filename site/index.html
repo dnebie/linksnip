@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkSnip — Serverless URL Shortener</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>LinkSnip</h1>
+      <p class="subtitle">Shorten, share, and simplify your links in seconds </p>
+    </header>
+
+    <form id="shorten-form" class="card">
+      <label for="long-url">Paste your long URL</label>
+      <div class="input-group">
+        <input
+          type="url"
+          id="long-url"
+          placeholder="https://example.com"
+          required
+        />
+        <button type="submit">Shorten</button>
+      </div>
+      <p id="error-msg" class="error hidden"></p>
+    </form>
+
+    <section id="result-box" class="card result hidden">
+      <p class="result-label">Your shortened link:</p>
+      <div class="result-row">
+        <a id="short-url" href="#" target="_blank" rel="noopener noreferrer"></a>
+        <button type="button" id="copy-btn">Copy</button>
+      </div>
+      <p id="copy-feedback" class="feedback"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
