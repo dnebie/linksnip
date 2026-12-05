@@ -2,7 +2,7 @@
 
 **LinkSnip** is a fast, lightweight, serverless URL shortener built on AWS using **Amazon S3**, **API Gateway**, **AWS Lambda**, and **Amazon DynamoDB**, provisioned with **Terraform**.
 
-* **Live Demo:** *Pending AWS account verification*
+- **Live Demo:** [LinkSnip on Amazon S3](http://linksnip-nebie-cloud-portfolio-2026.s3-website.eu-north-1.amazonaws.com)
 
 ![LinkSnip Preview](./screenshots/landing-page.png)
 

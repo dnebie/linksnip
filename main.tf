@@ -10,7 +10,7 @@ terraform {
 }
 
 provider "aws" {
-  region = "eu-west-3"
+  region = "eu-north-1"
 }
 
 resource "aws_s3_bucket" "linksnip_site" {
