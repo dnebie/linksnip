@@ -11,6 +11,10 @@
 - **API Endpoint:** `https://amazonaws.com`
 ![Week 2 API Demo](screenshots/week2-demo.png)
 
+### ⚠️ Note on Current Limitations (Week 2)
+Newly generated short codes (such as `/xq5suo`) do not redirect yet because **the `shorten` and `redirect` Lambda functions are stateless and do not share memory**. Currently, `redirect` only resolves hardcoded sample codes (`/abc123`, `/tfdocs`, `/github`). Persistent storage will be added in **Week 3** using **Amazon DynamoDB**.
+
+
 ## 🏗️ Architecture
 
 ![LinkSnip Architecture](./screenshots/architecture.png)
