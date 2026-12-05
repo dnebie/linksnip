@@ -1,4 +1,4 @@
-
+const API_BASE_URL = "https://s5bgykwe6i.execute-api.eu-north-1.amazonaws.com"
 const form = document.getElementById("shorten-form");
 const longUrlInput = document.getElementById("long-url");
 const errorMsg = document.getElementById("error-msg");
@@ -7,16 +7,7 @@ const shortUrlLink = document.getElementById("short-url");
 const copyBtn = document.getElementById("copy-btn");
 const copyFeedback = document.getElementById("copy-feedback");
 
-function generateShortCode(length = 6) {
-  const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-  let code = "";
-  for (let i = 0; i < length; i++) {
-    code += chars.charAt(Math.floor(Math.random() * chars.length));
-  }
-  return code;
-}
-
-form.addEventListener("submit", function (event) {
+form.addEventListener("submit", async function (event) {
   event.preventDefault();
   errorMsg.classList.add("hidden");
   copyFeedback.textContent = "";
@@ -28,17 +19,39 @@ form.addEventListener("submit", function (event) {
     return;
   }
 
-  // Week 1 simulated short URL (will connect to API Gateway + Lambda in Week 2)
-  const code = generateShortCode(6);
-  const simulatedShortUrl = `${window.location.origin}/#${code}`;
+  try {
+    const response = await fetch(`${API_BASE_URL}/shorten`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: url })
+    });
 
-  shortUrlLink.href = url;
-  shortUrlLink.textContent = simulatedShortUrl;
-  resultBox.classList.remove("hidden");
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Failed to shorten URL");
+    }
+
+    shortUrlLink.href = data.shortUrl;
+    shortUrlLink.textContent = data.shortUrl;
+    resultBox.classList.remove("hidden");
+  } catch (err) {
+    errorMsg.textContent = `Error: ${err.message}`;
+    errorMsg.classList.remove("hidden");
+  }
 });
 
 copyBtn.addEventListener("click", async function () {
   const textToCopy = shortUrlLink.textContent;
-  await navigator.clipboard.writeText(textToCopy);
+  try {
+    await navigator.clipboard.writeText(textToCopy);
+  } catch (err) {
+    const tempInput = document.createElement("textarea");
+    tempInput.value = textToCopy;
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    document.execCommand("copy");
+    document.body.removeChild(tempInput);
+  }
   copyFeedback.textContent = "Copied to clipboard!";
 });

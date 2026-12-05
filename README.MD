@@ -7,6 +7,9 @@
 ![LinkSnip Preview](./screenshots/landing-page.png)
 
 ---
+## ⚡ Week 2: Serverless Backend (Lambda + API Gateway)
+- **API Endpoint:** `https://amazonaws.com`
+![Week 2 API Demo](screenshots/week2-demo.png)
 
 ## 🏗️ Architecture
 

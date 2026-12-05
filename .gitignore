@@ -7,3 +7,5 @@ crash.log
 
 # Fichiers systèmes macOS
 .DS_Store
+
+lambda/*.zip
