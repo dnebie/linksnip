@@ -16,3 +16,7 @@
 2. **API Layer (Amazon API Gateway):** Receives `POST /shorten` requests from the browser and forwards `GET /{code}` redirection requests.
 3. **Compute Layer (AWS Lambda):** Generates a unique short code for new URLs and looks up original URLs on redirect.
 4. **Database Layer (Amazon DynamoDB):** Stores mappings between short codes and original URLs.
+
+## 🔒 AWS Account Security & Budget
+![MFA Setup](screenshots/mfa-setup.png)
+![AWS Zero-Spend Budget](screenshots/budget-alert.png)
