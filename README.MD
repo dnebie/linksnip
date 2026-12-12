@@ -1,14 +1,14 @@
 # 🔗 LinkSnip — Serverless URL Shortener
 
-**LinkSnip** is a fast, lightweight, serverless URL shortener built on AWS (`eu-north-1`) using **Amazon S3**, **API Gateway**, **AWS Lambda**, and **Amazon DynamoDB**, provisioned 100% with **Terraform**.
+**LinkSnip** is a fast, lightweight, serverless URL shortener built on AWS (`eu-north-1`) using **Amazon S3**, **API Gateway**, **AWS Lambda**, and **Amazon DynamoDB**, provisioned with **Terraform**.
 
-- **Live Web App:** http://amazonaws.com
-- **API Endpoint:** https://amazonaws.com
+- **Live Web App:** http://linksnip-nebie-cloud-portfolio-2026.s3-website.eu-north-1.amazonaws.com
+- **API Endpoint:** https://s5bgykwe6i.execute-api.eu-north-1.amazonaws.com
 
 ## 🚀 Project Milestones
-- **Week 1 — Static Frontend:** Hosted HTML/CSS/JS on Amazon S3 static website hosting.
-- **Week 2 — Serverless API:** Built `POST /shorten` and `GET /{code}` using API Gateway HTTP API and Python 3.12 Lambda functions.
-- **Week 3 — Full Persistence & Analytics:** Added Amazon DynamoDB (`PAY_PER_REQUEST`, encryption at rest, PITR), collision-safe code generation, and atomic click tracking.
+- **Week 1 — Safe AWS Setup & Landing Page on S3:** Hosted HTML/CSS/JS on Amazon S3 static website hosting.
+- **Week 2 — Shorten & Redirect with Lambda and API Gateway:** Built `POST /shorten` and `GET /{code}` endpoints with API Gateway and Python Lambda handlers.
+- **Week 3 — Store Links in DynamoDB & Handle Bad Input:** Added an on-demand DynamoDB links table with function-scoped IAM (PutItem/GetItem), collision-safe conditional writes (attribute_not_exists), and strict HTTP 400/500 validation.
 
 ## 🗄️ Week 3 Demo: End-to-End Persistence (DynamoDB)
 
