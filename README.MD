@@ -22,7 +22,7 @@
 1. **Frontend (Amazon S3):** Hosts the static web interface.
 2. **API Layer (Amazon API Gateway):** Routes `POST /shorten` and `GET /{code}` requests with CORS enabled.
 3. **Compute Layer (AWS Lambda):** Generates unique 6-character codes (attribute_not_exists(code)) and executes HTTP 302 redirects with strict URL validation.
-4. **Database Layer (Amazon DynamoDB):** Persists code, longUrl, and createdAtitems in thelinks table under function-scoped IAM permissions (PutItemvs.GetItem).
+4. **Database Layer (Amazon DynamoDB):** Persists code, longUrl, and createdAt items in the links table under function-scoped IAM permissions (PutItemvs.GetItem).
 
 ## 🔒 AWS Account Security & Budget
 
