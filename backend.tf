@@ -40,6 +40,11 @@ resource "aws_lambda_function" "shorten" {
   handler          = "shorten.lambda_handler"
   source_code_hash = data.archive_file.shorten_zip.output_base64sha256
   runtime          = "python3.12"
+  environment {
+    variables = {
+      TABLE_NAME = aws_dynamodb_table.linksnip_urls.name
+    }
+  }
 }
 
 # Fonction Lambda 2 : redirect
@@ -50,6 +55,11 @@ resource "aws_lambda_function" "redirect" {
   handler          = "redirect.lambda_handler"
   source_code_hash = data.archive_file.redirect_zip.output_base64sha256
   runtime          = "python3.12"
+  environment {
+    variables = {
+      TABLE_NAME = aws_dynamodb_table.linksnip_urls.name
+    }
+  }
 }
 
 # API Gateway HTTP (v2) avec CORS activé pour le site S3
