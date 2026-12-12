@@ -11,38 +11,18 @@ data "archive_file" "redirect_zip" {
   output_path = "${path.module}/lambda/redirect.zip"
 }
 
-# Rôle IAM minimal pour exécuter Lambda et écrire dans CloudWatch Logs
-resource "aws_iam_role" "lambda_exec" {
-  name = "linksnip-lambda-exec-role"
-
-  assume_role_policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [{
-      Action = "sts:AssumeRole"
-      Effect = "Allow"
-      Principal = {
-        Service = "lambda.amazonaws.com"
-      }
-    }]
-  })
-}
-
-resource "aws_iam_role_policy_attachment" "lambda_logs" {
-  role       = aws_iam_role.lambda_exec.name
-  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
-}
-
 # Fonction Lambda 1 : shorten
 resource "aws_lambda_function" "shorten" {
   filename         = data.archive_file.shorten_zip.output_path
   function_name    = "linksnip-shorten"
-  role             = aws_iam_role.lambda_exec.arn
+  role = aws_iam_role.shorten_exec.arn
   handler          = "shorten.lambda_handler"
   source_code_hash = data.archive_file.shorten_zip.output_base64sha256
   runtime          = "python3.12"
+  depends_on = [aws_iam_role_policy.shorten_dynamodb_put]
   environment {
     variables = {
-      TABLE_NAME = aws_dynamodb_table.linksnip_urls.name
+            TABLE_NAME = aws_dynamodb_table.links.name
     }
   }
 }
@@ -51,13 +31,14 @@ resource "aws_lambda_function" "shorten" {
 resource "aws_lambda_function" "redirect" {
   filename         = data.archive_file.redirect_zip.output_path
   function_name    = "linksnip-redirect"
-  role             = aws_iam_role.lambda_exec.arn
+  role = aws_iam_role.redirect_exec.arn
   handler          = "redirect.lambda_handler"
   source_code_hash = data.archive_file.redirect_zip.output_base64sha256
   runtime          = "python3.12"
+  depends_on = [aws_iam_role_policy.redirect_dynamodb_get]
   environment {
     variables = {
-      TABLE_NAME = aws_dynamodb_table.linksnip_urls.name
+            TABLE_NAME = aws_dynamodb_table.links.name
     }
   }
 }

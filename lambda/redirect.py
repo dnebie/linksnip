@@ -1,10 +1,10 @@
 import os
 import boto3
+from botocore.exceptions import ClientError
 
 dynamodb = boto3.resource("dynamodb")
 table = dynamodb.Table(os.environ["TABLE_NAME"])
 
-# Fallback rétrocompatible pour les exemples de démonstration
 FALLBACK_URLS = {
     "abc123": "https://amazon.com",
     "tfdocs": "https://terraform.io",
@@ -19,28 +19,28 @@ def lambda_handler(event, context):
         return {
             "statusCode": 400,
             "headers": {"Content-Type": "text/plain"},
-            "body": "Missing short code."
+            "body": "Short code is required."
         }
 
-    # 1. Recherche dans DynamoDB et incrémentation atomique du compteur de clics
-    response = table.get_item(Key={"short_code": code})
-    item = response.get("Item")
+    try:
+        res = table.get_item(Key={"code": code})
+        item = res.get("Item")
+    except ClientError:
+        return {
+            "statusCode": 500,
+            "headers": {"Content-Type": "text/plain"},
+            "body": "Service temporarily unavailable while resolving link."
+        }
 
-    if item and "long_url" in item:
-        table.update_item(
-            Key={"short_code": code},
-            UpdateExpression="SET clicks = if_not_exists(clicks, :zero) + :inc",
-            ExpressionAttributeValues={":zero": 0, ":inc": 1}
-        )
+    if item and "longUrl" in item:
         return {
             "statusCode": 302,
             "headers": {
-                "Location": item["long_url"],
+                "Location": item["longUrl"],
                 "Cache-Control": "no-store"
             }
         }
 
-    # 2. Fallback sur les codes de démonstration statiques
     if code in FALLBACK_URLS:
         return {
             "statusCode": 302,

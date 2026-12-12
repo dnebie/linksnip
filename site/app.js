@@ -13,8 +13,8 @@ form.addEventListener("submit", async function (event) {
   copyFeedback.textContent = "";
 
   const url = longUrlInput.value.trim();
-  if (!url.startsWith("http://") && !url.startsWith("https://")) {
-    errorMsg.textContent = "Please enter a valid URL starting with http:// or https://";
+  if (!url) {
+    errorMsg.textContent = "Please enter a URL.";
     errorMsg.classList.remove("hidden");
     return;
   }
