@@ -10,7 +10,7 @@
   <main class="container">
     <header>
       <h1>LinkSnip</h1>
-      <p class="subtitle">Shorten, share, and simplify your links in seconds </p>
+      <p class="subtitle">Shorten, share, and simplify your links in seconds</p>
     </header>
 
     <form id="shorten-form" class="card">
@@ -24,6 +24,21 @@
         />
         <button type="submit">Shorten</button>
       </div>
+
+      <label for="custom-alias" style="margin-top: 12px; display: block;">
+        Custom alias <span style="opacity: 0.7;">(optional, 3–20 letters, numbers, or dashes)</span>
+      </label>
+      <div class="input-group">
+        <input
+          type="text"
+          id="custom-alias"
+          placeholder="my-custom-link"
+          minlength="3"
+          maxlength="20"
+          pattern="[a-zA-Z0-9-]{3,20}"
+        />
+      </div>
+
       <p id="error-msg" class="error hidden"></p>
     </form>
 
@@ -34,6 +49,33 @@
         <button type="button" id="copy-btn">Copy</button>
       </div>
       <p id="copy-feedback" class="feedback"></p>
+      <p style="margin-top: 10px;">
+        Stats link: <a id="stats-quick-link" href="#stats-section"></a>
+      </p>
+    </section>
+
+    <section id="stats-section" class="card" style="margin-top: 24px;">
+      <h2>Link Statistics</h2>
+      <form id="stats-form">
+        <label for="stats-code">Paste a short code or alias</label>
+        <div class="input-group">
+          <input
+            type="text"
+            id="stats-code"
+            placeholder="e.g. abc123 or my-custom-link"
+            required
+          />
+          <button type="submit">Check Stats</button>
+        </div>
+        <p id="stats-error-msg" class="error hidden"></p>
+      </form>
+
+      <div id="stats-result" class="hidden" style="margin-top: 16px;">
+        <p><strong>Short Code:</strong> <span id="stat-code-val"></span></p>
+        <p><strong>Destination URL:</strong> <a id="stat-long-url" href="#" target="_blank" rel="noopener noreferrer"></a></p>
+        <p><strong>Created At:</strong> <span id="stat-created-at"></span></p>
+        <p><strong>Total Clicks:</strong> <span id="stat-clicks" style="font-size: 1.2em; font-weight: bold;"></span></p>
+      </div>
     </section>
   </main>
 

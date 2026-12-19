@@ -19,7 +19,7 @@ resource "aws_dynamodb_table" "links" {
 
   tags = {
     Project     = "LinkSnip"
-    Environment = "Week3-DynamoDB"
+    Environment = "Week4-StatsAndAlias"
     ManagedBy   = "Terraform"
   }
 }
@@ -36,7 +36,6 @@ resource "aws_iam_role" "shorten_exec" {
       Principal = {
         Service = "lambda.amazonaws.com"
       }
-
     }]
   })
 }
@@ -61,7 +60,7 @@ resource "aws_iam_role_policy" "shorten_dynamodb_put" {
   })
 }
 
-# Rôle IAM dédié à Lambda redirect (GetItem uniquement sur la table links)
+# Rôle IAM dédié à Lambda redirect (UpdateItem sur la table links pour incrémenter clicks)
 resource "aws_iam_role" "redirect_exec" {
   name = "linksnip-redirect-exec-role"
 
@@ -73,7 +72,6 @@ resource "aws_iam_role" "redirect_exec" {
       Principal = {
         Service = "lambda.amazonaws.com"
       }
-
     }]
   })
 }
@@ -83,9 +81,45 @@ resource "aws_iam_role_policy_attachment" "redirect_logs" {
   policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
 }
 
-resource "aws_iam_role_policy" "redirect_dynamodb_get" {
-  name = "linksnip-redirect-dynamodb-get"
+resource "aws_iam_role_policy" "redirect_dynamodb_update" {
+  name = "linksnip-redirect-dynamodb-update"
   role = aws_iam_role.redirect_exec.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Sid      = "AllowUpdateItemOnly"
+      Effect   = "Allow"
+      Action   = ["dynamodb:UpdateItem"]
+      Resource = aws_dynamodb_table.links.arn
+    }]
+  })
+}
+
+# Rôle IAM dédié à Lambda stats (GetItem uniquement sur la table links)
+resource "aws_iam_role" "stats_exec" {
+  name = "linksnip-stats-exec-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Action = "sts:AssumeRole"
+      Effect = "Allow"
+      Principal = {
+        Service = "lambda.amazonaws.com"
+      }
+    }]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "stats_logs" {
+  role       = aws_iam_role.stats_exec.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+}
+
+resource "aws_iam_role_policy" "stats_dynamodb_get" {
+  name = "linksnip-stats-dynamodb-get"
+  role = aws_iam_role.stats_exec.id
 
   policy = jsonencode({
     Version = "2012-10-17"
