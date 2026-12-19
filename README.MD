@@ -65,9 +65,9 @@
 ![MFA Setup](screenshots/mfa-setup.png)
 ![AWS Zero-Spend Budget](screenshots/budget-alert.png)
 
-## 🧹 Cleanup (End of Internship)
+## 🧹 Teardown and cost management 
 
-Once the internship evaluation is complete, delete all provisioned AWS resources to avoid any unexpected charges:
+ Delete all provisioned AWS resources to avoid any unexpected charges:
 
 1. **Destroy all Terraform-managed infrastructure** (S3 bucket & objects, API Gateway HTTP API, Lambda functions `shorten`/`redirect`/`stats`, IAM roles & policies, and DynamoDB `links` table):
    ```bash
